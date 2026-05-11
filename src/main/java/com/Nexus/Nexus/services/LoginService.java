@@ -7,6 +7,9 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.HandlerMapping;
@@ -18,13 +21,13 @@ public class LoginService {
 
     private final UserDataRepo userDataRepo;
     private final JWTService jwtService;
-    private final HandlerMapping resourceHandlerMapping;
     BCryptPasswordEncoder bCryptPasswordEncoder = new BCryptPasswordEncoder(10);
+    private final AuthenticationProvider authenticationProvider;
 
-    LoginService(UserDataRepo userDataRepo, JWTService jwtService, @Nullable HandlerMapping resourceHandlerMapping){
+    LoginService(UserDataRepo userDataRepo, JWTService jwtService,AuthenticationProvider authenticationProvider ){
         this.userDataRepo = userDataRepo;
         this.jwtService =jwtService;
-        this.resourceHandlerMapping = resourceHandlerMapping;
+        this.authenticationProvider = authenticationProvider;
     }
 
     //********************************** methods********************************************
@@ -40,12 +43,12 @@ public class LoginService {
 
     //to be implemented
     public ResponseEntity<String> login(UserData userData){
+        Authentication authentication = authenticationProvider.authenticate(new UsernamePasswordAuthenticationToken(userData.getUsername(),userData.getPassword()));
 
-
-
-
-
-        return ResponseEntity.ok("To be Implemented");
+        if(authentication.isAuthenticated()){
+            return ResponseEntity.ok(jwtService.getToken(userData));
+        }
+        return new ResponseEntity<>("Wrong Username or Password",HttpStatus.UNAUTHORIZED);
     }
 
 
