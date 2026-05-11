@@ -1,7 +1,9 @@
 package com.Nexus.Nexus.config;
 
 
+import com.Nexus.Nexus.filters.JWTFilter;
 import com.Nexus.Nexus.services.MyUserDetailsService;
+import org.apache.catalina.User;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -14,15 +16,18 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @EnableWebSecurity
 @Configuration
 public class WebConfig {
     private final MyUserDetailsService myUserDetailsService;
+    private JWTFilter jwtFilter;
 
 
-    WebConfig(MyUserDetailsService myUserDetailsService){
+    WebConfig(MyUserDetailsService myUserDetailsService,JWTFilter jwtFilter){
         this.myUserDetailsService = myUserDetailsService;
+        this.jwtFilter = jwtFilter;
     }
 
     @Bean
@@ -34,6 +39,7 @@ public class WebConfig {
                                 .anyRequest().authenticated()
                 )
                 .headers(header->header.frameOptions(frame->frame.disable()))
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 

@@ -4,10 +4,7 @@ package com.Nexus.Nexus.controller;
 import com.Nexus.Nexus.models.UserData;
 import com.Nexus.Nexus.services.LoginService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
@@ -21,6 +18,13 @@ public class LoginController {
 
 
     //*************************Methods*******************************************
+
+
+    @GetMapping("/health")
+    public ResponseEntity<String> health(){
+        return ResponseEntity.ok("All Good :)");
+    }
+
     @PostMapping("/register")
     public ResponseEntity<String> registerUser(@RequestBody UserData userData){
         return loginService.registerUser(userData);
