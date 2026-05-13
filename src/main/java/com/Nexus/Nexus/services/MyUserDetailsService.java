@@ -21,8 +21,9 @@ public class MyUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Optional<UserData> userData = userDataRepo.findByUsername(username);
-        return new MyUserDetails(userData.get());
+        UserData userData = userDataRepo.findByUsername(username)
+                .orElseThrow(()->new UsernameNotFoundException("User Not Found"));
+        return new MyUserDetails(userData);
     }
 
 }

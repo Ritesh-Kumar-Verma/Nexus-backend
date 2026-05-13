@@ -1,6 +1,6 @@
 package com.Nexus.Nexus.models;
 
-public enum FriendshipEnum {
+public enum FriendshipStatus {
     PENDING,
     ACCEPTED,
     REJECTED
