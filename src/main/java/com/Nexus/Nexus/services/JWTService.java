@@ -22,7 +22,9 @@ public class JWTService {
     @Value("${jwt.secret}")
     private String secretKey;
 
-    private final int expirationTime = 2*60*60*1000;
+//    private final int expirationTime = 2*60*60*10000;
+
+    private final int expirationTime = 1000*60;
 
     public SecretKey getKey(){
         byte[] keyByte = Decoders.BASE64.decode(secretKey);
