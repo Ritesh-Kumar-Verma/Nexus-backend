@@ -33,9 +33,11 @@ public class WebConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
         return httpSecurity.csrf(csrf->csrf.disable())
+                .cors(Customizer.withDefaults()
+                )
                 .sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(http->
-                        http.requestMatchers("/api/login","/api/register","/h2-console/**").permitAll()
+                        http.requestMatchers("/ws/**","/api/auth/health","/api/auth/login","/api/auth/register","/h2-console/**").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .headers(header->header.frameOptions(frame->frame.disable()))

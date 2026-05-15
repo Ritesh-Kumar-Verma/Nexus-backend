@@ -1,9 +1,11 @@
 package com.Nexus.Nexus.controller;
 
 
+import com.Nexus.Nexus.models.ProfileDTO;
 import com.Nexus.Nexus.models.UserData;
 import com.Nexus.Nexus.services.LoginService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -35,6 +37,10 @@ public class LoginController {
         return loginService.login(userData);
     }
 
+    @GetMapping("/getprofile")
+    public ResponseEntity<ProfileDTO> getProfile(Authentication authentication){
+        return ResponseEntity.ok(loginService.getProfile(authentication.getName()));
+    }
 
 
 }

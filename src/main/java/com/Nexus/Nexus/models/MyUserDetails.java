@@ -10,12 +10,17 @@ import java.util.Collections;
 
 public class MyUserDetails implements UserDetails {
     private UserData userData;
+
     public MyUserDetails(UserData userData){
         this.userData=userData;
     }
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return Collections.singleton(new SimpleGrantedAuthority("USER"));
+    }
+
+    public String getId(){
+        return userData.getId().toString();
     }
 
     @Override

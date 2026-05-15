@@ -22,9 +22,9 @@ public class JWTService {
     @Value("${jwt.secret}")
     private String secretKey;
 
-//    private final int expirationTime = 2*60*60*10000;
+    private final int expirationTime = 2*60*60*10000;
 
-    private final int expirationTime = 1000*60;
+//    private final int expirationTime = 1000*60;
 
     public SecretKey getKey(){
         byte[] keyByte = Decoders.BASE64.decode(secretKey);
@@ -35,6 +35,7 @@ public class JWTService {
 
     public String getToken(UserData userData){
         Map<String, Object> claims = new HashMap<>();
+        claims.put("userId", userData.getId());
         return Jwts.builder()
                 .claims()
                 .add(claims)
@@ -80,8 +81,7 @@ public class JWTService {
     }
 
 
-
-
-
-
+    public String extractUserId(String token) {
+        return extractClaim(token,claim->claim.get("userId", String.class));
+    }
 }

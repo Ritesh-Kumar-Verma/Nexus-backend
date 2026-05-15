@@ -1,6 +1,7 @@
 package com.Nexus.Nexus.services;
 
 
+import com.Nexus.Nexus.models.ProfileDTO;
 import com.Nexus.Nexus.models.UserData;
 import com.Nexus.Nexus.repository.UserDataRepo;
 import org.jspecify.annotations.Nullable;
@@ -10,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.HandlerMapping;
@@ -50,6 +52,16 @@ public class LoginService {
         }
         return new ResponseEntity<>("Wrong Username or Password",HttpStatus.UNAUTHORIZED);
     }
+
+
+    public ProfileDTO getProfile(String username) {
+
+        UserData userData = userDataRepo.findByUsername(username)
+                .orElseThrow(()->new UsernameNotFoundException("Username Not Found"));
+        return new ProfileDTO(userData.getId(),userData.getUsername(),userData.getAvtar());
+
+    }
+
 
 
 
