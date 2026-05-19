@@ -22,5 +22,5 @@ public class ChatMessage {
     private UUID senderId;
     private UUID receiverId;
     private String content;
-    private Date timeStamp;
+    private Long timeStamp;
 }
